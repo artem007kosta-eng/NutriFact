@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriFact — Доказательное здоровье и спортивное питание</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+    <div class="container nav">
+        <a href="#" class="logo">Nutri<span>Fact</span></a>
+
+        <button
+            type="button"
+            class="burger-btn"
+            aria-label="Открыть меню"
+            aria-expanded="false"
+            aria-controls="mainNav"
+        >
+            ☰
+        </button>
+
+        <nav id="mainNav" class="nav-links">
+            <a href="#myth-buster">Проверка мифов</a>
+            <a href="#myths">Популярные мифы</a>
+            <a href="#supplements">Спортпит AIS</a>
+            <a href="#articles">Статьи</a>
+            <a href="#calculator">Калькулятор</a>
+            <a href="/library.html">Библиотека знаний</a>
+        </nav>
+    </div>
+</header>
+
+    <main>
+        <section id="myth-buster" class="hero">
+            <div class="container">
+                <span class="hero-tag">Доказательный подход • PubMed • Cochrane • ISSN</span>
+                <h1>Разбор мифов о здоровье, питании и спортпите</h1>
+                <p>Введи утверждение или вопрос о питании, тренировках или добавках — получи краткий разбор с опорой на научные данные.</p>
+
+                <div class="search-box">
+                    <input
+                        type="text"
+                        id="mythInput"
+                        placeholder="Например: Протеин вреден для почек или Можно ли есть после 18:00?"
+                        onkeydown="if(event.key === 'Enter') checkMyth()"
+                    >
+                    <button type="button" class="btn-primary" onclick="checkMyth()">Проверить</button>
+                </div>
+
+                <div class="quick-examples">
+                    <span>Примеры:</span>
+                    <button type="button" onclick="fillExample('Протеин вреден для почек', false)">Протеин и почки</button>
+                    <button type="button" onclick="fillExample('От креатина заливает водой и выпадают волосы', false)">Креатин</button>
+                    <button type="button" onclick="fillExample('Нельзя есть после 18:00', false)">Еда после 18:00</button>
+                    <button type="button" onclick="fillExample('Кардио натощак сжигает в разы больше жира', false)">Кардио натощак</button>
+                </div>
+
+                <div id="aiResultContainer" class="result-card hidden">
+                    <div class="result-top">
+                        <span id="verdictBadge" class="verdict-badge"></span>
+                        <button type="button" id="copyResultBtn" class="copy-result-btn" onclick="copyCurrentResult()">
+                            Скопировать разбор
+                        </button>
+                    </div>
+                    <h3 id="resultQuery" class="result-query"></h3>
+                    <p id="resultExplanation" class="result-text"></p>
+                    <div class="result-sources">
+                        <strong>Источники:</strong>
+                        <ul id="resultSources"></ul>
+                    </div>
+                </div>
+
+                <div id="historyContainer" class="history-box hidden">
+                    <div class="history-header">
+                        <span>Недавние проверки</span>
+                        <button type="button" class="history-clear" onclick="clearHistory()">Очистить</button>
+                    </div>
+                    <div id="historyList" class="history-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="myths" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Популярные мифы</h2>
+                    <p>Нажми на любую карточку, чтобы быстро открыть разбор утверждения</p>
+                </div>
+                <div id="mythsGrid" class="grid"></div>
+            </div>
+        </section>
+
+        <section id="supplements" class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Спортивное питание по классификации AIS</h2>
+                    <p>Разделение добавок по уровню научной доказательности и подбор под тренировочную цель</p>
+                </div>
+
+                <div class="supp-filters">
+                    <div class="filter-group">
+                        <button type="button" class="supp-filter active" onclick="filterSupps('all', this)">Все группы</button>
+                        <button type="button" class="supp-filter" onclick="filterSupps('A', this)">Группа A</button>
+                        <button type="button" class="supp-filter" onclick="filterSupps('B', this)">Группа B</button>
+                        <button type="button" class="supp-filter" onclick="filterSupps('C', this)">Группа C</button>
+                        <button type="button" class="supp-filter" onclick="filterSupps('D', this)">Группа D</button>
+                    </div>
+
+                    <div class="goal-filter-box">
+                        <label for="goalFilterSelect" class="goal-filter-label">Цель:</label>
+                        <select id="goalFilterSelect" class="goal-filter-select" onchange="filterByGoal(this.value)">
+                            <option value="all">Все цели</option>
+                            <option value="strength">Сила и масса</option>
+                            <option value="endurance">Выносливость</option>
+                            <option value="recovery">Восстановление</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="supplementsGrid" class="grid"></div>
+            </div>
+        </section>
+
+        <section id="articles" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Научные обзоры и заметки</h2>
+                    <p>Краткие выжимки по ключевым темам нутрициологии со ссылками на базы исследований</p>
+                </div>
+                <div id="articlesGrid" class="grid"></div>
+            </div>
+        </section>
+
+        <section id="calculator" class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Калькулятор калорий и белка</h2>
+                    <p>Расчёт суточной нормы по формуле Миффлина — Сан Жеора и рекомендациям ISSN</p>
+                </div>
+
+                <div class="calc-grid">
+                    <form id="kbjuForm" class="card calc-form" onsubmit="calculateKbju(event)">
+                        <div class="calc-row">
+                            <label class="calc-field">
+                                <span>Пол</span>
+                                <select id="calcGender">
+                                    <option value="male">Мужской</option>
+                                    <option value="female">Женский</option>
+                                </select>
+                            </label>
+                            <label class="calc-field">
+                                <span>Возраст (лет)</span>
+                                <input type="number" id="calcAge" min="14" max="90" value="20" required>
+                            </label>
+                        </div>
+
+                        <div class="calc-row">
+                            <label class="calc-field">
+                                <span>Вес (кг)</span>
+                                <input type="number" id="calcWeight" min="35" max="250" step="0.5" value="70" required>
+                            </label>
+                            <label class="calc-field">
+                                <span>Рост (см)</span>
+                                <input type="number" id="calcHeight" min="130" max="230" value="175" required>
+                            </label>
+                        </div>
+
+                        <div class="calc-row">
+                            <label class="calc-field">
+                                <span>Уровень активности</span>
+                                <select id="calcActivity">
+                                    <option value="1.375">Лёгкий (1–2 тренировки в неделю)</option>
+                                    <option value="1.55" selected>Средний (3–4 тренировки в неделю)</option>
+                                    <option value="1.725">Высокий (5–6 интенсивных тренировок)</option>
+                                </select>
+                            </label>
+                            <label class="calc-field">
+                                <span>Цель</span>
+                                <select id="calcGoal">
+                                    <option value="maintain">Поддержание веса</option>
+                                    <option value="cut">Похудение (-15%)</option>
+                                    <option value="bulk">Набор массы (+15%)</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-primary calc-submit">Рассчитать норму</button>
+                    </form>
+
+                    <div id="calcResult" class="card calc-result">
+                        <span class="badge badge-green">Результат расчёта</span>
+                        <div class="calc-metrics">
+                            <div class="metric-box">
+                                <span class="metric-label">Калории в день</span>
+                                <strong id="resCalories" class="metric-value">— ккал</strong>
+                            </div>
+                            <div class="metric-box">
+                                <span class="metric-label">Белок в день (ISSN)</span>
+                                <strong id="resProtein" class="metric-value">— г</strong>
+                            </div>
+                        </div>
+                        <p id="resTip" class="card-text"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p><strong>NutriFact</strong> — учебный проект по доказательной нутрициологии.</p>
+            <p class="disclaimer">Материалы носят информационно-образовательный характер и не заменяют консультацию врача или диетолога.</p>
+        </div>
+    </footer>
+
+    <div id="articleModal" class="modal hidden" onclick="if(event.target === this) closeModal()">
+        <div class="modal-content">
+            <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+            <span id="modalTag" class="article-tag"></span>
+            <h3 id="modalTitle" class="card-title"></h3>
+            <p id="modalBody" class="card-text"></p>
+            <div class="modal-source">
+                <span>Источник: </span>
+                <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Библиотека знаний — NutriFact</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a href="index.html" class="logo">Nutri<span>Fact</span></a>
+
+      <button
+        type="button"
+        class="burger-btn"
+        aria-label="Открыть меню"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        ☰
+      </button>
+
+      <nav id="mainNav" class="nav-links">
+        <a href="index.html#myth-buster">Проверка мифов</a>
+        <a href="index.html#myths">Популярные мифы</a>
+        <a href="index.html#supplements">Спортпит AIS</a>
+        <a href="index.html#articles">Статьи</a>
+        <a href="index.html#calculator">Калькулятор</a>
+        <a href="library.html">Библиотека знаний</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container library-page">
+    <p class="breadcrumb"><a href="index.html">← На главную</a> / Библиотека знаний</p>
+
+    <div class="library-hero">
+      <h1>Библиотека знаний NutriFact</h1>
+      <p>
+        Структурированные разборы спортивных добавок, нутриентов и восстановления опорно-двигательного
+        аппарата с опорой на доказательную базу.
+      </p>
+    </div>
+
+    <div class="library-layout">
+      <aside class="library-sidebar" aria-label="Разделы библиотеки">
+        <button type="button" class="sidebar-toggle" aria-expanded="false" aria-controls="librarySidebarBody">
+          <span>Разделы и навигация</span>
+          <span class="sidebar-toggle-icon">▾</span>
+        </button>
+
+        <div id="librarySidebarBody" class="sidebar-body">
+          <div class="sidebar-block">
+            <span class="sidebar-title">Разделы</span>
+            <ul class="sidebar-list">
+              <li><a href="#supplements-section" class="sidebar-link is-active">Добавки и нутриенты</a></li>
+              <li><a href="#tendons-section" class="sidebar-link">Связки и сухожилия</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-block">
+            <span class="sidebar-title">Связки и сухожилия</span>
+            <ul class="sidebar-list">
+              <li><a href="guides/tendons.html" class="sidebar-link">Адаптация и мифы</a></li>
+              <li><a href="guides/tendon-rehab.html" class="sidebar-link">Нагрузка и восстановление</a></li>
+              <li><a href="guides/collagen-tendons.html" class="sidebar-link">Поддержка связок (коллаген / вит. C)</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-block">
+            <span class="sidebar-title">Группа A и нутриенты</span>
+            <ul class="sidebar-list">
+              <li><a href="guides/creatine.html" class="sidebar-link">Креатин моногидрат</a></li>
+              <li><a href="guides/whey-protein.html" class="sidebar-link">Сывороточный протеин</a></li>
+              <li><a href="guides/caffeine.html" class="sidebar-link">Кофеин</a></li>
+              <li><a href="guides/omega-3.html" class="sidebar-link">Омега-3 (EPA / DHA)</a></li>
+              <li><a href="guides/magnesium.html" class="sidebar-link">Магний</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-block">
+            <span class="sidebar-title">Группы B, C и D</span>
+            <ul class="sidebar-list">
+              <li><a href="guides/beta-alanine.html" class="sidebar-link">Бета-аланин</a></li>
+              <li><a href="guides/citrulline.html" class="sidebar-link">L-цитруллин (малат)</a></li>
+              <li><a href="guides/bcaa.html" class="sidebar-link">BCAA</a></li>
+              <li><a href="guides/dmaa.html" class="sidebar-link">DMAA</a></li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+      <div class="library-content">
+        <section id="supplements-section" class="library-section">
+          <div class="library-section-header">
+            <span class="badge badge-green">Группа A • Доказано</span>
+            <h2>Добавки категории A</h2>
+          </div>
+
+          <div class="library-grid">
+            <a href="guides/creatine.html" class="library-card">
+              <span class="badge badge-green">Группа A • Доказано</span>
+              <h3>Креатин моногидрат</h3>
+              <p>Энергия АТФ, силовые показатели и выносливость при высокоинтенсивных нагрузках.</p>
+              <span class="library-link">Читать разбор →</span>
+            </a>
+
+            <a href="guides/whey-protein.html" class="library-card">
+              <span class="badge badge-green">Группа A • Доказано</span>
+              <h3>Сывороточный протеин</h3>
+              <p>Удобный источник полноценного белка для закрытия дневной нормы и восстановления.</p>
+              <span class="library-link">Читать разбор →</span>
+            </a>
+
+            <a href="guides/caffeine.html" class="library-card">
+              <span class="badge badge-green">Группа A • Доказано</span>
+              <h3>Кофеин</h3>
+              <p>Снижение восприятия нагрузки, концентрация внимания и поддержка выносливости.</p>
+              <span class="library-link">Читать разбор →</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="library-section">
+          <div class="library-section-header">
+            <span class="badge badge-amber">Нутриенты • Рацион</span>
+            <h2>Омега-3 и Магний</h2>
+          </div>
+
+          <div class="library-grid">
+            <a href="guides/omega-3.html" class="library-card">
+              <span class="badge badge-amber">Нутриент • EPA / DHA</span>
+              <h3>Омега-3 (EPA / DHA)</h3>
+              <p>Роль жирных кислот в рационе, здоровье сердечно-сосудистой системы и восстановлении.</p>
+              <span class="library-link">Читать разбор →</span>
+            </a>
+
+            <a href="guides/magnesium.html" class="library-card">
+              <span class="badge badge-amber">Минерал • Физиология</span>
+              <h3>Магний</h3>
+              <p>Участие в нервно-мышечной передаче, энергетическом обмене и выборе рабочих форм.</p>
+              <span class="library-link">Читать разбор →</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="library-section">
+          <div class="library-section-header">
+            <span class="badge badge-amber">Группы B, C и D</span>
+            <h2>Перспективные, вторичные и рискованные добавки</h2>
+          </div>
+
+          <div class="library-grid">
+            <a href="guides/beta-alanine.html" class="library-card">
+              <span class="badge badge-amber">Группа B • Перспективно</span>
+              <h3>Бета-аланин</h3>
+              <p>Повышение карнозина в мышцах и буферизация закисления при нагрузках 1–4 минуты.</p>
+              <span class="library-link">Читать разбор →</span>
+            </a>
+
+            <a href="guides/citrulline.html" class="library-card">
+              <span class="badge badge-amber">Группа B • Перспективно</span>
+              <h3>L-цитруллин (малат)</h3>
+              <p>Поддержка оксида азота, кровотока и умеренная отдача на объёмных тренировках.</p>
+              <span class="library-link">Читать разбор →</span>
+            </a>
+
+            <a href="guides/bcaa.html" class="library-card">
+              <span class="badge badge-red">Группа C • Недостаточно данных</span>
+              <h3>BCAA</h3>
+              <p>Почему при достаточном общем белке изолированные BCAA не дают заметного бонуса.</p>
+              <span class="library-link">Читать разбор →</span>
+            </a>
+
+            <a href="guides/dmaa.html" class="library-card">
+              <span class="badge badge-dark">Группа D • Запрещено / Риск</span>
+              <h3>DMAA (экстракт герани)</h3>
+              <p>Запрещённый стимулятор с высокими рисками для сердца, сосудов и нервной системы.</p>
+              <span class="library-link">Читать разбор →</span>
+            </a>
+          </div>
+        </section>
+
+        <section id="tendons-section" class="library-section">
+          <div class="library-section-header">
+            <span class="badge badge-amber">Опорно-двигательный аппарат</span>
+            <h2>Связки и сухожилия</h2>
+          </div>
+
+          <div class="library-grid">
+            <a href="guides/tendons.html" class="library-card">
+              <span class="badge badge-amber">Механика и мифы</span>
+              <h3>Укрепление и восстановление связок и сухожилий</h3>
+              <p>Адаптация соединительной ткани к нагрузкам, дозирование стресса, коллаген/витамин C и разбор мифов.</p>
+              <span class="library-link">Открыть раздел →</span>
+            </a>
+
+            <a href="guides/tendon-rehab.html" class="library-card">
+              <span class="badge badge-amber">Реабилитация и нагрузка</span>
+              <h3>Нагрузка и восстановление при тендинопатиях</h3>
+              <p>Правило 24 часов, изометрия, тяжёлая медленная работа и постепенный возврат к прыжкам и скорости.</p>
+              <span class="library-link">Читать разбор →</span>
+            </a>
+
+            <a href="guides/collagen-tendons.html" class="library-card">
+              <span class="badge badge-amber">Питание и добавки</span>
+              <h3>Поддержка связок и сухожилий</h3>
+              <p>Коллаген, витамин C, общий белок и почему питание работает только в паре с нагрузкой.</p>
+              <span class="library-link">Читать разбор →</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <a href="#" class="scroll-top-btn" aria-label="Наверх" title="Наверх">↑</a>
+
+  <script>
+    (function () {
+      const burger = document.querySelector(".burger-btn");
+      const nav = document.querySelector(".nav-links");
+      if (burger && nav) {
+        burger.addEventListener("click", () => {
+          const isOpen = nav.classList.toggle("is-open");
+          burger.setAttribute("aria-expanded", String(isOpen));
+          burger.textContent = isOpen ? "✕" : "☰";
+        });
+
+        nav.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            nav.classList.remove("is-open");
+            burger.setAttribute("aria-expanded", "false");
+            burger.textContent = "☰";
+          });
+        });
+      }
+
+      const sidebar = document.querySelector(".library-sidebar");
+      const sidebarToggle = document.querySelector(".sidebar-toggle");
+      if (sidebar && sidebarToggle) {
+        sidebarToggle.addEventListener("click", () => {
+          const isOpen = sidebar.classList.toggle("is-open");
+          sidebarToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+      }
+
+      const scrollBtn = document.querySelector(".scroll-top-btn");
+      if (scrollBtn) {
+        const toggleScrollBtn = () => {
+          if (window.scrollY > 350) {
+            scrollBtn.classList.add("is-visible");
+          } else {
+            scrollBtn.classList.remove("is-visible");
+          }
+        };
+
+        window.addEventListener("scroll", toggleScrollBtn, { passive: true });
+        toggleScrollBtn();
+
+        scrollBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
