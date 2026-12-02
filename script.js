@@ -622,38 +622,8 @@ function calculateKbju(event) {
     }
 }
 
-(function () {
-  const burger = document.querySelector(".burger-btn");
-  const nav = document.querySelector(".nav-links");
-  if (!burger || !nav) return;
-
-  burger.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("is-open");
-    burger.setAttribute("aria-expanded", String(isOpen));
-    burger.textContent = isOpen ? "✕" : "☰";
-  });
-
-  // Закрываем меню после клика по ссылке
-  nav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      nav.classList.remove("is-open");
-      burger.setAttribute("aria-expanded", "false");
-      burger.textContent = "☰";
-    });
-  });
-})();
 
 (function () {
-  const sidebar = document.querySelector(".library-sidebar");
-  const toggle = document.querySelector(".sidebar-toggle");
-  if (!sidebar || !toggle) return;
-
-  toggle.addEventListener("click", () => {
-    const isOpen = sidebar.classList.toggle("is-open");
-    toggle.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  (function () {
   // 1. Бургер-меню в шапке
   const burger = document.querySelector(".burger-btn");
   const nav = document.querySelector(".nav-links");
@@ -706,9 +676,3 @@ function calculateKbju(event) {
     });
   }
 })();
-})();
-renderMyths();
-renderSupplements("all", "all");
-renderArticles();
-renderHistory();
-calculateKbju();
