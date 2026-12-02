@@ -676,7 +676,6 @@ function calculateKbju(event) {
     });
   }
 })();
-})();
 renderMyths();
 renderSupplements("all", "all");
 renderArticles();
