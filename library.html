@@ -29,6 +29,16 @@
         <a href="index.html#calculator">Калькулятор</a>
         <a href="library.html">Библиотека знаний</a>
       </nav>
+
+      <button
+        type="button"
+        class="theme-toggle-btn"
+        id="themeToggle"
+        aria-label="Переключить тему"
+        aria-pressed="false"
+      >
+        🌙 Тёмная
+      </button>
     </div>
   </header>
 
@@ -342,6 +352,36 @@
         scrollBtn.addEventListener("click", (e) => {
           e.preventDefault();
           window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      const storageKey = "nutrifact-theme";
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById("themeToggle");
+
+      function syncThemeButton() {
+        if (!toggleBtn) return;
+        const isDark = root.getAttribute("data-theme") === "dark";
+        toggleBtn.setAttribute("aria-pressed", String(isDark));
+        toggleBtn.textContent = isDark ? "☀️ Светлая" : "🌙 Тёмная";
+      }
+
+      syncThemeButton();
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", () => {
+          const nextIsDark = root.getAttribute("data-theme") !== "dark";
+          if (nextIsDark) {
+            root.setAttribute("data-theme", "dark");
+            localStorage.setItem(storageKey, "dark");
+          } else {
+            root.removeAttribute("data-theme");
+            localStorage.setItem(storageKey, "light");
+          }
+          syncThemeButton();
         });
       }
     })();
