@@ -6,31 +6,56 @@
     <title>NutriFact — Доказательное здоровье и спортивное питание</title>
     <link rel="stylesheet" href="style.css">
 </head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Библиотека знаний — NutriFact</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    (function () {
+      const storageKey = "nutrifact-theme";
+      const savedTheme = localStorage.getItem(storageKey);
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const initialTheme = savedTheme || (prefersDark ? "dark" : "light");
+      if (initialTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
 <body>
     <header class="header">
     <div class="container nav">
-        <a href="#" class="logo">Nutri<span>Fact</span></a>
+      <a href="index.html" class="logo">Nutri<span>Fact</span></a>
 
-        <button
-            type="button"
-            class="burger-btn"
-            aria-label="Открыть меню"
-            aria-expanded="false"
-            aria-controls="mainNav"
-        >
-            ☰
-        </button>
+      <button
+        type="button"
+        class="burger-btn"
+        aria-label="Открыть меню"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        ☰
+      </button>
 
-        <nav id="mainNav" class="nav-links">
-            <a href="#myth-buster">Проверка мифов</a>
-            <a href="#myths">Популярные мифы</a>
-            <a href="#supplements">Спортпит AIS</a>
-            <a href="#articles">Статьи</a>
-            <a href="#calculator">Калькулятор</a>
-            <a href="library.html">Библиотека знаний</a>
-        </nav>
+      <nav id="mainNav" class="nav-links">
+        <a href="index.html#myth-buster">Проверка мифов</a>
+        <a href="index.html#myths">Популярные мифы</a>
+        <a href="index.html#supplements">Спортпит AIS</a>
+        <a href="index.html#articles">Статьи</a>
+        <a href="index.html#calculator">Калькулятор</a>
+        <a href="library.html">Библиотека знаний</a>
+      </nav>
+
+      <button
+        type="button"
+        class="theme-toggle-btn"
+        id="themeToggle"
+        aria-label="Переключить тему"
+        aria-pressed="false"
+      >
+        🌙 Тёмная
+      </button>
     </div>
-</header>
+  </header>
 
     <main>
         <section id="myth-buster" class="hero">
@@ -227,7 +252,36 @@
             </div>
         </div>
     </div>
+<script>
+    (function () {
+      const storageKey = "nutrifact-theme";
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById("themeToggle");
 
+      function syncThemeButton() {
+        if (!toggleBtn) return;
+        const isDark = root.getAttribute("data-theme") === "dark";
+        toggleBtn.setAttribute("aria-pressed", String(isDark));
+        toggleBtn.textContent = isDark ? "☀️ Светлая" : "🌙 Тёмная";
+      }
+
+      syncThemeButton();
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", () => {
+          const nextIsDark = root.getAttribute("data-theme") !== "dark";
+          if (nextIsDark) {
+            root.setAttribute("data-theme", "dark");
+            localStorage.setItem(storageKey, "dark");
+          } else {
+            root.removeAttribute("data-theme");
+            localStorage.setItem(storageKey, "light");
+          }
+          syncThemeButton();
+        });
+      }
+    })();
+  </script>
     <script src="script.js"></script>
 </body>
 </html>
